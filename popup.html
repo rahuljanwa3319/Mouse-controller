@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mouse Video Controller</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+
+<body>
+  <main class="popup-container">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="6" y="3" width="12" height="18" rx="6" />
+            <line x1="12" y1="3" x2="12" y2="10" />
+            <line x1="6" y1="10" x2="18" y2="10" />
+            <polygon points="10.5,13.5 14.5,15.75 10.5,18" fill="currentColor" stroke="none" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="title">Mouse Video Controller</h1>
+          <span id="statusBadge" class="status-badge status-active">Active</span>
+        </div>
+      </div>
+
+      <label class="toggle" title="Enable or disable extension">
+        <input type="checkbox" id="enabledToggle" aria-label="Enable Mouse Video Controller" />
+        <span class="toggle-track">
+          <span class="toggle-thumb"></span>
+        </span>
+      </label>
+    </header>
+
+    <section id="settingsPanel" class="card settings-card" aria-label="Playback Settings">
+      <div class="card-header">
+        <h2 class="section-title">Skip &amp; Timing Settings</h2>
+        <span id="saveIndicator" class="save-indicator" aria-live="polite">Saved</span>
+      </div>
+
+      <div class="setting-row">
+        <label for="forwardSkip" class="setting-label">
+          <span class="icon-chip icon-forward" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <polygon points="13 19 22 12 13 5 13 19" />
+              <polygon points="2 19 11 12 2 5 2 19" />
+            </svg>
+          </span>
+          <span>
+            <span class="label-main">Forward Skip</span>
+            <span class="label-sub">Double-click left button</span>
+          </span>
+        </label>
+        <div class="input-unit-group">
+          <input type="number" id="forwardSkip" min="1" max="600" step="1" value="10"
+            aria-label="Forward skip duration in seconds" />
+          <span class="unit">sec</span>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <label for="backwardSkip" class="setting-label">
+          <span class="icon-chip icon-backward" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <polygon points="11 19 2 12 11 5 11 19" />
+              <polygon points="22 19 13 12 22 5 22 19" />
+            </svg>
+          </span>
+          <span>
+            <span class="label-main">Backward Skip</span>
+            <span class="label-sub">Double-click right button</span>
+          </span>
+        </label>
+        <div class="input-unit-group">
+          <input type="number" id="backwardSkip" min="1" max="600" step="1" value="10"
+            aria-label="Backward skip duration in seconds" />
+          <span class="unit">sec</span>
+        </div>
+      </div>
+
+      <div class="setting-block">
+        <div class="setting-block-header">
+          <label for="doubleClickInterval" class="setting-label-compact">
+            <span class="icon-chip icon-timer" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <polyline points="12 7 12 12 15.5 14" />
+              </svg>
+            </span>
+            <span>Double-Click Interval</span>
+          </label>
+          <span id="intervalValue" class="interval-badge">300 ms</span>
+        </div>
+        <input type="range" id="doubleClickInterval" min="150" max="700" step="25" value="300"
+          aria-label="Double-click detection interval in milliseconds" />
+        <div class="range-ticks">
+          <span>Fast (150ms)</span>
+          <span>Relaxed (700ms)</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card guide-card" aria-label="Mouse Controls Guide">
+      <h2 class="section-title">Mouse Controls</h2>
+      <ul class="controls-list">
+        <li>
+          <span class="key-pill">Left ×2</span>
+          <span class="control-desc">Forward <strong id="guideForward">10s</strong> while playing</span>
+        </li>
+        <li>
+          <span class="key-pill">Right ×2</span>
+          <span class="control-desc">Rewind <strong id="guideBackward">10s</strong> while playing</span>
+        </li>
+        <li>
+          <span class="key-pill">Left ×1</span>
+          <span class="control-desc">Normal play / pause &amp; page clicks</span>
+        </li>
+        <li>
+          <span class="key-pill">Shift + Right</span>
+          <span class="control-desc">Video context menu while playing</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      <button type="button" id="resetBtn" class="reset-btn">Reset Defaults</button>
+      <span class="hint-text">Works on YouTube, Netflix, Prime &amp; HTML5</span>
+    </footer>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
